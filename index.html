@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Velora</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+
+      min-height:100vh;
+
+      background:
+      linear-gradient(
+        135deg,
+        #ffd6e7,
+        #ffc2d9,
+        #ffb3d1,
+        #ffe5ee
+      );
+
+      font-family:
+      Arial,
+      Helvetica,
+      sans-serif;
+
+      overflow-x:hidden;
+
+      color:#4b1d32;
+
+      transition:0.3s ease;
+    }
+
+    /* DARK MODE */
+
+    body.dark{
+
+      background:
+      linear-gradient(
+        135deg,
+        #0f172a,
+        #111827,
+        #1e293b
+      );
+
+      color:white;
+    }
+
+    /* GLASS */
+
+    .glass{
+
+      background:
+      rgba(255,255,255,0.25);
+
+      border:
+      1px solid rgba(255,255,255,0.40);
+
+      backdrop-filter:
+      blur(24px);
+
+      -webkit-backdrop-filter:
+      blur(24px);
+
+      border-radius:34px;
+
+      padding:22px;
+
+      max-width:1100px;
+
+      margin:auto;
+
+      box-shadow:
+      0 10px 30px rgba(255,105,180,0.15);
+    }
+
+    body.dark .glass,
+    body.dark .card,
+    body.dark input,
+    body.dark select,
+    body.dark button{
+
+      background:
+      rgba(255,255,255,0.06);
+
+      color:white;
+
+      border:
+      1px solid rgba(255,255,255,0.10);
+    }
+
+    /* CARDS */
+
+    .card{
+
+      background:
+      rgba(255,255,255,0.22);
+
+      border:
+      1px solid rgba(255,255,255,0.35);
+
+      backdrop-filter:
+      blur(18px);
+
+      border-radius:24px;
+
+      padding:18px;
+    }
+
+    /* INPUTS */
+
+    input,
+    select{
+
+      width:100%;
+
+      padding:
+      12px 16px;
+
+      border-radius:14px;
+
+      background:
+      rgba(255,255,255,0.22);
+
+      border:
+      1px solid rgba(255,255,255,0.40);
+
+      outline:none;
+
+      margin-bottom:10px;
+
+      font-size:15px;
+    }
+
+    /* DARK DROPDOWN */
+
+    body.dark select{
+
+      background:
+      rgba(30,41,59,0.95);
+
+      color:white;
+
+      border:
+      1px solid rgba(255,255,255,0.10);
+    }
+
+    body.dark option{
+
+      background:
+      #1e293b;
+
+      color:white;
+    }
+
+    /* BUTTON */
+
+    button{
+
+      width:100%;
+
+      padding:12px;
+
+      border-radius:16px;
+
+      border:
+      1px solid rgba(255,255,255,0.35);
+
+      background:
+      rgba(255,255,255,0.22);
+
+      cursor:pointer;
+
+      font-weight:bold;
+
+      transition:0.25s ease;
+    }
+
+    button:hover{
+
+      transform:
+      translateY(-2px);
+
+      background:
+      rgba(255,255,255,0.32);
+    }
+
+    /* TEXT */
+
+    h1{
+      font-size:44px;
+      line-height:1;
+    }
+
+    .money{
+      font-size:28px;
+      font-weight:bold;
+    }
+
+    body.dark h1,
+    body.dark h2,
+    body.dark p{
+
+      color:white;
+    }
+
+    .muted{
+      color:
+      rgba(75,29,50,0.70);
+    }
+
+    body.dark .muted{
+      color:
+      rgba(255,255,255,0.60);
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <div class="p-4 flex justify-center">
+
+    <div class="w-full max-w-6xl">
+
+      <div class="glass">
+
+        <!-- HEADER -->
+
+        <div class="flex justify-between items-center mb-5 gap-4 flex-wrap">
+
+          <div>
+
+            <h1 class="font-bold">
+              Velora
+            </h1>
+
+            <p class="muted mt-1">
+              Dashboard
+            </p>
+
+          </div>
+
+          <div class="flex gap-3 flex-wrap">
+
+            <!-- THEME BUTTON -->
+
+            <button
+              id="themeButton"
+              onclick="toggleDarkMode()"
+              style="width:auto;padding-inline:20px;"
+            >
+              Dark Mode
+            </button>
+
+            <!-- RESET -->
+
+            <button
+              onclick="resetAllData()"
+              style="width:auto;padding-inline:20px;"
+            >
+              Reset All
+            </button>
+
+            <!-- VIEW EXPENSES -->
+
+            <a href="inventory.html">
+
+              <button
+                style="width:auto;padding-inline:20px;"
+              >
+                View History
+              </button>
+
+            </a>
+
+            <!-- LOGOUT -->
+
+            <button
+              onclick="logout()"
+              style="width:auto;padding-inline:20px;"
+            >
+              Logout
+            </button>
+
+          </div>
+
+        </div>
+
+        <!-- SUMMARY -->
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-5">
+
+          <div class="card">
+            <p class="muted">Balance</p>
+            <h2 id="balance" class="money">₱0</h2>
+          </div>
+
+          <div class="card">
+            <p class="muted">Expenses</p>
+            <h2 id="expensesTotal" class="money">₱0</h2>
+          </div>
+
+          <div class="card">
+            <p class="muted">Savings</p>
+            <h2 id="savingsTotal" class="money">₱0</h2>
+          </div>
+
+          <div class="card">
+            <p class="muted">Income</p>
+            <h2 id="incomeTotal" class="money">₱0</h2>
+          </div>
+
+        </div>
+
+        <!-- ADD EXPENSE -->
+
+        <div class="card mb-4">
+
+          <h2 class="font-bold text-2xl mb-4">
+            Add Expense
+          </h2>
+
+          <input
+            type="number"
+            id="expenseAmount"
+            placeholder="Amount"
+          >
+
+          <select id="expenseCategory">
+
+            <option value="Food">Food</option>
+            <option value="Transportation">Transportation</option>
+            <option value="Bills">Bills</option>
+            <option value="Shopping">Shopping</option>
+            <option value="Others">Others</option>
+
+          </select>
+
+          <input
+            type="text"
+            id="expenseNote"
+            placeholder="What did you spend on?"
+          >
+
+          <button onclick="addExpense()">
+            Add Expense
+          </button>
+
+        </div>
+
+        <!-- SAVINGS -->
+
+        <div class="card">
+
+          <h2 class="font-bold text-2xl mb-4">
+            Add Savings
+          </h2>
+
+          <input
+            type="number"
+            id="savingAmount"
+            placeholder="Amount"
+          >
+
+          <button
+            onclick="addSaving()"
+            class="mb-5"
+          >
+            Add Savings
+          </button>
+
+          <h2 class="font-bold text-2xl mb-4 mt-6">
+            Add Income
+          </h2>
+
+          <input
+            type="number"
+            id="incomeInput"
+            placeholder="Income Amount"
+          >
+
+          <button onclick="addIncome()">
+            Add Income
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+
+    /* LOGIN PROTECTION */
+
+    if(localStorage.getItem("isLoggedIn") !== "true"){
+
+      window.location.href = "login.html";
+    }
+
+    let expenses =
+      JSON.parse(localStorage.getItem("expenses")) || [];
+
+    let savings =
+      JSON.parse(localStorage.getItem("savings")) || [];
+
+    let income =
+      JSON.parse(localStorage.getItem("income")) || 0;
+
+    const themeButton =
+    document.getElementById("themeButton");
+
+    function formatMoney(value){
+
+      return Number(value).toLocaleString("en-PH");
+    }
+
+    function saveData(){
+
+      localStorage.setItem(
+        "expenses",
+        JSON.stringify(expenses)
+      );
+
+      localStorage.setItem(
+        "savings",
+        JSON.stringify(savings)
+      );
+
+      localStorage.setItem(
+        "income",
+        JSON.stringify(income)
+      );
+    }
+
+    /* THEME BUTTON */
+
+    function updateThemeButton(){
+
+      if(document.body.classList.contains("dark")){
+
+        themeButton.innerText = "Light Mode";
+
+      }else{
+
+        themeButton.innerText = "Dark Mode";
+      }
+    }
+
+    /* TOGGLE DARK MODE */
+
+    function toggleDarkMode(){
+
+      document.body.classList.toggle("dark");
+
+      localStorage.setItem(
+        "darkMode",
+        document.body.classList.contains("dark")
+      );
+
+      updateThemeButton();
+    }
+
+    /* LOAD SAVED MODE */
+
+    if(localStorage.getItem("darkMode") === "true"){
+
+      document.body.classList.add("dark");
+    }
+
+    updateThemeButton();
+
+    /* LOGOUT */
+
+    function logout(){
+
+      localStorage.removeItem("isLoggedIn");
+
+      window.location.href = "login.html";
+    }
+
+    /* RESET */
+
+    function resetAllData(){
+
+      const confirmReset =
+        confirm(
+          "Reset all balance, income, savings, and expenses?"
+        );
+
+      if(!confirmReset) return;
+
+      expenses = [];
+      savings = [];
+      income = 0;
+
+      localStorage.setItem(
+        "expenses",
+        JSON.stringify(expenses)
+      );
+
+      localStorage.setItem(
+        "savings",
+        JSON.stringify(savings)
+      );
+
+      localStorage.setItem(
+        "income",
+        JSON.stringify(income)
+      );
+
+      render();
+
+      alert("All data reset.");
+    }
+
+    /* ADD EXPENSE */
+
+    function addExpense(){
+
+      const amount =
+        parseFloat(
+          document.getElementById("expenseAmount").value
+        );
+
+      const category =
+        document.getElementById("expenseCategory").value;
+
+      const note =
+        document.getElementById("expenseNote").value;
+
+      if(!amount){
+        return alert("Enter amount");
+      }
+
+      const now = new Date();
+
+      const date =
+        now.toLocaleDateString("en-PH",{
+          year:"numeric",
+          month:"long",
+          day:"numeric"
+        });
+
+      const time =
+        now.toLocaleTimeString("en-PH",{
+          hour:"numeric",
+          minute:"2-digit"
+        });
+
+      expenses.push({
+
+        amount,
+        category,
+        note,
+        date,
+        time
+
+      });
+
+      saveData();
+      render();
+
+      document.getElementById("expenseAmount").value="";
+      document.getElementById("expenseNote").value="";
+    }
+
+    /* ADD SAVINGS */
+
+    function addSaving(){
+
+      const amount =
+        parseFloat(
+          document.getElementById("savingAmount").value
+        );
+
+      if(!amount){
+        return alert("Enter amount");
+      }
+
+      savings.push({ amount });
+
+      saveData();
+      render();
+
+      document.getElementById("savingAmount").value="";
+    }
+
+    /* ADD INCOME */
+
+    function addIncome(){
+
+      const value =
+        parseFloat(
+          document.getElementById("incomeInput").value
+        );
+
+      if(!value){
+        return alert("Enter income");
+      }
+
+      income += value;
+
+      saveData();
+      render();
+
+      document.getElementById("incomeInput").value="";
+    }
+
+    /* RENDER */
+
+    function render(){
+
+      let totalExpenses = 0;
+      let totalSavings = 0;
+
+      expenses.forEach(e=>{
+        totalExpenses += e.amount;
+      });
+
+      savings.forEach(s=>{
+        totalSavings += s.amount;
+      });
+
+      document.getElementById("expensesTotal").innerText =
+        `₱${formatMoney(totalExpenses)}`;
+
+      document.getElementById("savingsTotal").innerText =
+        `₱${formatMoney(totalSavings)}`;
+
+      document.getElementById("incomeTotal").innerText =
+        `₱${formatMoney(income)}`;
+
+      document.getElementById("balance").innerText =
+        `₱${formatMoney(
+          income-totalExpenses-totalSavings
+        )}`;
+    }
+
+    render();
+
+  </script>
+
+</body>
+</html>
